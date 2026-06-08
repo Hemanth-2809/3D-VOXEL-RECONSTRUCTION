@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Pix3D AI System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:
+    linear-gradient(
+    135deg,
+    #0f172a,
+    #111827,
+    #1e293b
+    );
+
+    color:white;
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:auto;
+}
+
+.container{
+
+    width:90%;
+    max-width:750px;
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:30px;
+
+    padding:40px;
+
+    text-align:center;
+
+    margin:40px 0;
+}
+
+h1{
+
+    font-size:48px;
+
+    margin-bottom:10px;
+
+    color:#00ffaa;
+}
+
+.subtitle{
+
+    color:#d1d5db;
+
+    margin-bottom:35px;
+
+    font-size:18px;
+}
+
+.upload-box{
+
+    padding:40px;
+
+    border:2px dashed rgba(255,255,255,0.2);
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.03);
+}
+
+input[type=file]{
+
+    color:white;
+
+    width:100%;
+}
+
+button{
+
+    margin-top:25px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+    to right,
+    #00ffaa,
+    #00ccff
+    );
+
+    color:black;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.result-card{
+
+    margin-top:40px;
+}
+
+.result-image{
+
+    width:350px;
+
+    max-width:100%;
+
+    border-radius:20px;
+
+    border:4px solid #00ffaa;
+}
+
+.prediction{
+
+    margin-top:20px;
+
+    font-size:32px;
+
+    color:#00ffaa;
+}
+
+.confidence{
+
+    margin-top:10px;
+
+    font-size:20px;
+}
+
+.viewer-btn{
+
+    display:inline-block;
+
+    margin-top:30px;
+
+    padding:15px 35px;
+
+    border-radius:40px;
+
+    text-decoration:none;
+
+    background:#00ccff;
+
+    color:black;
+
+    font-weight:bold;
+}
+
+.footer{
+
+    margin-top:35px;
+
+    color:#9ca3af;
+
+    font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Pix3D AI System</h1>
+
+    <p class="subtitle">
+
+        Furniture Classification + 3D Reconstruction
+
+    </p>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <div class="upload-box">
+
+            <input type="file"
+                   name="file"
+                   required>
+
+        </div>
+
+        <button type="submit">
+
+            Upload & Predict
+
+        </button>
+
+    </form>
+
+    {% if image_path %}
+
+    <div class="result-card">
+
+        <img
+        src="{{ url_for('static', filename='uploads/' + image_path) }}"
+        class="result-image">
+
+        <div class="prediction">
+
+            {{ prediction.upper() }}
+
+        </div>
+
+        <div class="confidence">
+
+            Confidence:
+            {{ confidence }}%
+
+        </div>
+
+        {% if reconstruction_available %}
+
+        <a href="/viewer"
+           class="viewer-btn">
+
+           Open 3D Reconstruction
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <div class="footer">
+
+        Supported Categories:
+        Chair • Sofa • Table • Bed
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
